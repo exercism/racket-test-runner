@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "status": "fail",
+  "message": "example-htdp-missing-provide.rkt:3:1: provide: this function is not defined\n  in: provide\n  location...:\n   example-htdp-missing-provide.rkt:3:1\n  context...:\n   pkgs/compiler-lib/compiler/commands/test.rkt:428:27\n   pkgs/compiler-lib/compiler/commands/test.rkt:430:0: call-with-summary\n   .../private/map.rkt:40:19: loop\n   pkgs/compiler-lib/compiler/commands/test.rkt:1165:1: test\n   body of \"pkgs/compiler-lib/compiler/commands/test.rkt\"\n   /usr/share/racket/collects/raco/raco.rkt:41:0\n   body of \"/usr/share/racket/collects/raco/raco.rkt\"\n   body of \"/usr/share/racket/collects/raco/main.rkt\""
+}
