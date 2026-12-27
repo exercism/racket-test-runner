@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "status": "fail",
+  "message": "example-custom-lang-missing-provide.rkt:3:1: provide: unbound identifier;\n also, no #%app syntax transformer is bound\n  at: provide\n  in: (provide double)\n  location...:\n   example-custom-lang-missing-provide.rkt:3:1\n  context...:\n   /usr/share/racket/collects/syntax/wrap-modbeg.rkt:46:4\n   pkgs/compiler-lib/compiler/commands/test.rkt:428:27\n   pkgs/compiler-lib/compiler/commands/test.rkt:430:0: call-with-summary\n   .../private/map.rkt:40:19: loop\n   pkgs/compiler-lib/compiler/commands/test.rkt:1165:1: test\n   body of \"pkgs/compiler-lib/compiler/commands/test.rkt\"\n   /usr/share/racket/collects/raco/raco.rkt:41:0\n   body of \"/usr/share/racket/collects/raco/raco.rkt\"\n   body of \"/usr/share/racket/collects/raco/main.rkt\""
+}
