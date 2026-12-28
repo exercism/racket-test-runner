@@ -26,6 +26,7 @@ input_dir="${2%/}"
 output_dir="${3%/}"
 tests_file="${input_dir}/${slug}-test.rkt"
 results_file="${output_dir}/results.json"
+features='{"tests":[]}'
 
 # Create the output directory if it doesn't exist
 mkdir -p "${output_dir}"
@@ -44,7 +45,7 @@ popd > /dev/null
 # Write the results.json file based on the exit code of the command that was 
 # just executed that tested the implementation file
 if [ $exit_code -eq 0 ]; then
-    jq -n '{version: 1, status: "pass"}' > ${results_file}
+    jq -n --argjson features "${features}" '{features: $features, status: "pass"}' > ${results_file}
 else
     # Manually add colors to the output to help scanning the output for errors
     # colorized_test_output=$(echo "${test_output}" \
@@ -53,7 +54,8 @@ else
 
     sanitized_test_output=$(echo "${test_output}" | sed 's|/usr/share/racket/pkgs/|pkgs/|')
 
-    jq -n --arg output "${sanitized_test_output}" '{version: 1, status: "fail", message: $output}' > ${results_file}
+    jq -n --argjson features "${features}" --arg output "${sanitized_test_output}" \
+        '{features: $features, status: "fail", message: $output}' > ${results_file}
 fi
 
 echo "${slug}: done"
