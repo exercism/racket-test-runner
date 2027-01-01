@@ -1,4 +1,4 @@
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS builder
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS builder
 
 # Install full distribution, remove offline documentation, and remove GUI launcher
 ADD https://download.racket-lang.org/releases/9.3/installers/racket-9.3-x86_64-linux-buster-cs.sh /tmp/racket-install.sh
@@ -8,7 +8,7 @@ RUN sh /tmp/racket-install.sh --create-dir --unix-style --dest /usr/ \
  && find /usr/share/racket/pkgs -maxdepth 1 -type d -name '*-doc' -exec rm -rf {} + \
  && find /usr/lib/racket/compiled -type d -path '*/pkgs/*-doc' -prune -exec rm -rf {} +
 
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS runner
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS runner
 
 RUN apt-get update \
  && apt-get install --yes --no-install-recommends jq \
